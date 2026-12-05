@@ -68,7 +68,18 @@ async page => {
   check(await question.locator('p').isVisible(), 'guide expands')
   await question.locator('summary').click()
   check(!await question.locator('p').isVisible(), 'guide collapses')
-  check((await page.locator('#start').innerText()).includes('访问权限') && (await page.locator('#start a').getAttribute('href')).endsWith('/releases/tag/v3.0.0'), 'release route and access requirements')
+  check((await page.locator('#start').innerText()).includes('访问权限') && (await page.locator('#start a').getAttribute('href')).endsWith('/releases/tag/v3.0.1'), 'release route and access requirements')
+  const reading = page.locator('details').filter({hasText:'怎样连续复盘一组股票'})
+  await reading.locator('summary').click()
+  for (const name of ['查看涨幅榜实拍','查看分钟定位实拍']) {
+    await reading.getByRole('link',{name}).click()
+    await page.waitForFunction(() => {
+      const img = document.querySelector('#lightbox[open] .viewer-image img')
+      return img?.complete && img.naturalWidth >= 1200
+    })
+    check(await page.locator('#lightbox').isVisible(), name)
+    await page.locator('#image-close').click()
+  }
   const broken = await page.locator('a[href^="#"]').evaluateAll(links => links.filter(link => !document.getElementById(link.hash.slice(1))).map(link => link.hash))
   check(!broken.length, 'all local navigation anchors exist')
   await page.goto(new URL('demo.html', base).href, {waitUntil:'commit'})
