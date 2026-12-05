@@ -55,6 +55,14 @@ async page => {
       check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), width + 'px no overflow in ' + id)
     }
   }
+  const example = page.getByText('怎样核对一份回测的样本和收益？', {exact:true})
+  await example.click()
+  await page.getByRole('link', {name:'查看 Windows 报告原图'}).click()
+  const exampleImage = page.getByRole('dialog').locator('img')
+  await exampleImage.evaluate(img => img.decode())
+  check(await exampleImage.evaluate(img => img.naturalWidth >= 1400 && img.alt.includes('七年回测')), 'real ETF report opens from guide')
+  await page.keyboard.press('Escape')
+  await example.click()
   const question = page.locator('.guide-list details').last()
   await question.locator('summary').click()
   check(await question.locator('p').isVisible(), 'guide expands')

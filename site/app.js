@@ -86,7 +86,7 @@ document.querySelectorAll('a.zoom').forEach(link => link.addEventListener('click
   event.preventDefault()
   returnFocus = link
   photo.src = link.href
-  photo.alt = link.closest('figure').querySelector('img').alt
+  photo.alt = link.closest('figure')?.querySelector('img')?.alt || link.dataset.title
   dialog.querySelector('#image-title').textContent = link.dataset.title
   dialog.querySelector('#image-original').href = link.href
   dialog.showModal()
