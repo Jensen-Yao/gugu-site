@@ -1,86 +1,101 @@
-// Static, deterministic product demonstration. No remote APIs or credentials.
-const tabButtons = [...document.querySelectorAll('[role="tab"]')]
-const panels = [...document.querySelectorAll('[role="tabpanel"]')]
-function selectView(name, focus = false) {
-  for (const button of tabButtons) {
-    const active = button.dataset.view === name
-    button.setAttribute('aria-selected', String(active))
-    button.tabIndex = active ? 0 : -1
-    if (active && focus) button.focus()
-  }
-  for (const panel of panels) panel.hidden = panel.id !== 'preview-' + name
+'use strict'
+
+const theme = document.querySelector('.theme-picker select')
+const themeStorageKey = 'gugu.site.appearance.v3'
+function applyTheme(value) {
+  theme.value = ['light', 'dark'].includes(value) ? value : 'auto'
+  if (theme.value === 'auto') delete document.documentElement.dataset.theme
+  else document.documentElement.dataset.theme = theme.value
 }
-for (const button of tabButtons) {
-  button.addEventListener('click', () => selectView(button.dataset.view))
-  button.addEventListener('keydown', event => {
-    const current = tabButtons.indexOf(button)
-    let next
-    if (event.key === 'ArrowRight') next = (current + 1) % tabButtons.length
-    if (event.key === 'ArrowLeft') next = (current + tabButtons.length - 1) % tabButtons.length
-    if (event.key === 'Home') next = 0
-    if (event.key === 'End') next = tabButtons.length - 1
-    if (next !== undefined) { event.preventDefault(); selectView(tabButtons[next].dataset.view, true) }
+try { applyTheme(localStorage.getItem(themeStorageKey)) } catch { applyTheme('auto') }
+theme.addEventListener('change', () => {
+  applyTheme(theme.value)
+  try { localStorage.setItem(themeStorageKey, theme.value) } catch { /* Storage is optional. */ }
+})
+
+const tabList = document.querySelector('.flow-select')
+const tabs = [...tabList.querySelectorAll('.flow-option')]
+tabList.setAttribute('role', 'tablist')
+tabs.forEach(tab => {
+  tab.setAttribute('role', 'tab')
+  tab.setAttribute('aria-controls', tab.hash.slice(1))
+  document.getElementById(tab.hash.slice(1)).setAttribute('role', 'tabpanel')
+})
+const narrow = matchMedia('(max-width:760px)')
+function setOrientation() {
+  tabList.setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical')
+}
+setOrientation()
+narrow.addEventListener('change', setOrientation)
+
+function selectTab(active, updateAddress = false) {
+  tabs.forEach(tab => {
+    const selected = tab === active
+    tab.tabIndex = selected ? 0 : -1
+    tab.setAttribute('aria-selected', String(selected))
+    document.getElementById(tab.hash.slice(1)).hidden = !selected
   })
+  if (updateAddress) history.replaceState(null, '', active.hash)
 }
-
-function chart(period) {
-  const svg = document.querySelector('#market-chart')
-  const count = 53, factor = { '1d': 1, '1w': 1.7, '1M': 2.4 }[period]
-  const candles = []
-  let previous = 4014
-  for (let index = 0; index < count; index++) {
-    const movement = Math.sin(index * .73 * factor) * 5 + Math.cos(index * .27) * 3 + .55
-    const open = previous, close = open + movement
-    candles.push({ open, close, high: Math.max(open, close) + 2 + Math.abs(Math.sin(index + .3)) * 4, low: Math.min(open, close) - 2 - Math.abs(Math.cos(index + .7)) * 4, volume: 10 + Math.abs(Math.sin(index * 1.9)) * 22 })
-    previous = close
+const aliases = {
+  'hero-title': 'workspace', 'workspace-title': 'workspace',
+  'tab-market': 'preview-market', 'market-chart': 'preview-market', 'chart-period-label': 'preview-market',
+  capabilities: 'workflow', 'capabilities-title': 'workflow', 'faq-title': 'questions',
+  'copy-install': 'start', 'copy-status': 'start', 'install-code': 'start'
+}
+function readAddress() {
+  const id = location.hash.slice(1)
+  const active = tabs.find(tab => tab.id === id || tab.hash.slice(1) === id)
+  selectTab(active || tabs[0])
+  if (Object.hasOwn(aliases, id)) {
+    const target = document.getElementById(aliases[id])
+    history.replaceState(null, '', '#' + target.id)
+    target.scrollIntoView()
+  } else if (active) {
+    document.getElementById(id).scrollIntoView({block:'nearest'})
   }
-  const minimum = Math.min(...candles.map(value => value.low)) - 5, maximum = Math.max(...candles.map(value => value.high)) + 5
-  const y = value => 228 - (value - minimum) / (maximum - minimum) * 206
-  let markup = ''
-  for (let index = 0; index < 5; index++) {
-    const height = 22 + index * 51.5
-    markup += `<path d="M5 ${height}H797" stroke="#e7ecf8" stroke-opacity=".10" stroke-dasharray="2 5"/><text x="806" y="${height + 3}" fill="#b5bfd0" font-size="7" font-family="monospace">${(maximum - index / 4 * (maximum - minimum)).toFixed(1)}</text>`
-  }
-  for (let index = 0; index < count; index++) {
-    const value = candles[index], x = 10 + index * 14.6, color = value.close >= value.open ? '#ff6577' : '#38d9a9'
-    const top = Math.min(y(value.open), y(value.close)), height = Math.max(1.2, Math.abs(y(value.open) - y(value.close)))
-    markup += `<path d="M${x} ${y(value.high)}V${y(value.low)}" stroke="${color}" stroke-width="1"/><rect x="${x - 3.4}" y="${top}" width="6.8" height="${height}" fill="${color}"/><rect x="${x - 3.4}" y="${300 - value.volume}" width="6.8" height="${value.volume}" fill="${color}" opacity=".3"/>`
-  }
-  for (const [window, color] of [[5, '#dfd4a0'], [20, '#b3bacc']]) {
-    const points = []
-    for (let index = window - 1; index < count; index++) {
-      const mean = candles.slice(index - window + 1, index + 1).reduce((sum, value) => sum + value.close, 0) / window
-      points.push((10 + index * 14.6).toFixed(2) + ',' + y(mean).toFixed(2))
+}
+readAddress()
+window.addEventListener('hashchange', readAddress)
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', event => {
+    if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
+    event.preventDefault()
+    selectTab(tab, true)
+  })
+  tab.addEventListener('keydown', event => {
+    let next
+    switch (event.key) {
+      case 'ArrowDown': case 'ArrowRight': next = (index + 1) % tabs.length; break
+      case 'ArrowUp': case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break
+      case 'Home': next = 0; break
+      case 'End': next = tabs.length - 1; break
+      default: return
     }
-    markup += `<polyline points="${points.join(' ')}" fill="none" stroke="${color}" stroke-width="1.25" opacity=".85"/>`
-  }
-  markup += '<path d="M5 251H797" stroke="#e7ecf8" stroke-opacity=".09"/><text x="8" y="264" fill="#b5bfd0" font-size="7" font-family="monospace">VOLUME</text>'
-  svg.innerHTML = markup
-}
-for (const button of document.querySelectorAll('[data-period]')) button.addEventListener('click', () => {
-  for (const candidate of document.querySelectorAll('[data-period]')) {
-    candidate.classList.toggle('selected', candidate === button)
-    candidate.setAttribute('aria-pressed', String(candidate === button))
-  }
-  document.querySelector('#chart-period-label').textContent = button.textContent
-  chart(button.dataset.period)
+    event.preventDefault()
+    selectTab(tabs[next], true)
+    tabs[next].focus()
+  })
 })
-chart('1d')
 
-const copyButton = document.querySelector('#copy-install')
-copyButton.addEventListener('click', async () => {
-  const status = document.querySelector('#copy-status')
-  try {
-    copyButton.textContent = '已复制 ✓'
-    status.textContent = '启动命令已复制到剪贴板。'
-    await navigator.clipboard.writeText(document.querySelector('#install-code').textContent.trim())
-    setTimeout(() => { copyButton.textContent = '复制命令 ▢' }, 2200)
-  } catch {
-    const range = document.createRange()
-    range.selectNodeContents(document.querySelector('#install-code'))
-    const selection = window.getSelection()
-    selection.removeAllRanges(); selection.addRange(range)
-    status.textContent = '请复制已选中的命令。'
-    copyButton.textContent = '命令已选中'
-  }
+const dialog = document.getElementById('lightbox')
+const photo = dialog.querySelector('.viewer-image img')
+let returnFocus
+document.querySelectorAll('a.zoom').forEach(link => link.addEventListener('click', event => {
+  if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey || !dialog.showModal) return
+  event.preventDefault()
+  returnFocus = link
+  photo.src = link.href
+  photo.alt = link.closest('figure').querySelector('img').alt
+  dialog.querySelector('#image-title').textContent = link.dataset.title
+  dialog.querySelector('#image-original').href = link.href
+  dialog.showModal()
+  dialog.querySelector('#image-close').focus()
+}))
+dialog.querySelector('#image-close').addEventListener('click', () => dialog.close())
+dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return
+  const rect = dialog.getBoundingClientRect()
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close()
 })
+dialog.addEventListener('close', () => returnFocus?.focus({preventScroll:true}))

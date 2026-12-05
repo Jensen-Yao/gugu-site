@@ -3,9 +3,12 @@ import { execFileSync } from 'node:child_process'
 
 const git = args => execFileSync('git', args, { maxBuffer: 32 * 1024 * 1024 })
 const files = git(['ls-files', '--cached', '-z']).toString('utf8').split('\0').filter(Boolean)
-const denied = /^(?:data|node_modules|\.tmp|\.agents|\.playwright-cli|output|coverage|\.cache|docs\/(?:panda-ref|panda-review|shots|reviews))(?:\/|$)|(?:^|\/)(?:\.env(?:\..*)?|(?:settings|credentials|tokens?|auth|oauth)(?:\.[^.]+)?\.json|id_rsa|id_ed25519)$|\.(?:pem|key|p12|pfx|exe|db|sqlite3?|log|zip|7z|dmp)$/i
+const denied = /^(?:data|dist|release|node_modules|\.tmp|\.agents|\.playwright-cli|output|coverage|\.cache|docs\/(?:panda-ref|panda-review|shots|reviews))(?:\/|$)|(?:^|\/)(?:\.env(?:\..*)?|(?:settings|credentials|tokens?|auth|oauth)(?:\.[^.]+)?\.json|id_rsa|id_ed25519)$|\.(?:pem|key|p12|pfx|jks|keystore|apk|aab|exe|db|sqlite3?|log|zip|7z|dmp)$/i
 const patterns = [
   ['provider token', /\bsk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{24,}/g],
+  ['PushPlus token', /["']?\bpushplus_?token\b["']?\s*[:=]\s*["']([a-f0-9]{32})["']/gi],
+  ['DingTalk signing secret', /\bSEC[a-f0-9]{64}\b/gi],
+  ['DingTalk robot token', /https:\/\/oapi\.dingtalk\.com\/robot\/send\?access_token=([a-f0-9]{64})\b/gi],
   ['GitHub token', /\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})/g],
   ['Google client secret', /\bGOCSPX-[A-Za-z0-9_-]{20,}/g],
   ['cloud access ID', /\b(?:AKIA|ASIA)[A-Z0-9]{16}\b/g],

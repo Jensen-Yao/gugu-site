@@ -1,31 +1,36 @@
-<div align="center">
-<img src="site/assets/social.svg" alt="GuGu ai — Research, connected." width="100%">
-<h1>GuGu ai 产品网站</h1>
-<p>让每一个研究想法，有据可循。</p>
+# GuGu ai 3.0 产品官网
 
-[访问网站](https://jensen-yao.github.io/gugu-site/) · [应用仓库（需访问权限）](https://github.com/Jensen-Yao/gugu)
-</div>
+GuGu ai 是 Windows 上的本地量化研究工作台。官网用桌面端实拍展示一次研究怎样从提问走到策略、因子或模拟委托。[访问官网](https://jensen-yao.github.io/gugu-site/)
 
-此仓库只包含 GuGu ai 的静态展示页与部署工作流，不包含研究后端、业务数据或模型配置。
+![GuGu ai 3.0 的 Windows 量化研究工作台](site/assets/social.png)
 
-网站提供图表周期切换、策略与智能体预览、键盘导航、折叠说明和可复制的本地启动命令；demo.html 提供可交互的研究驾驶舱演示，覆盖市场阶段、策略选股、监控、仿真与 AI 复盘。所有图表均为固定示例，实际研究功能需要在本地应用中使用。
+| 入口 | 可以看到什么 |
+| --- | --- |
+| [量化操作台](https://jensen-yao.github.io/gugu-site/#preview-market) | 同屏四图、时价分布和五档盘口 |
+| [研究对话](https://jensen-yao.github.io/gugu-site/#preview-strategy) | 从策略请求、工具回执到回测报告 |
+| [图旁因子研究](https://jensen-yao.github.io/gugu-site/#preview-factor) | 在图表回放时核对样本范围与因子检验结果 |
+| [A2A 办公室](https://jensen-yao.github.io/gugu-site/#preview-agent) | 像素鸽智能体的分工、交接和任务记录 |
+| [学堂 · 趣味炒股](https://jensen-yao.github.io/gugu-site/#preview-learn) | 读盘口、练习委托与核对教学账户 |
 
-当前应用形态是本地 Web 工作台、CLI、Electron 桌面端与 Android 原生端。桌面端复用同一界面和本地后端，可从源码生成 Windows NSIS 安装包；Android 端内置公开行情与本地模拟账户，不需要填写服务地址；公开下载站尚未发布。
+界面截图可点开放大。网页外观可跟随系统，也可手动切换浅色或深色。图中数值来自截图当时的行情或测试样本。实际数据查询、模型调用与模拟交易在桌面客户端运行。
+
+## 安装与文档
+
+官网公开访问。Windows x64 安装包和完整文档存放在应用仓库，需要登录有该项目访问权限的 GitHub 账号。发布页同时提供 SHA-256 校验文件。[3.0 发布页](https://github.com/Jensen-Yao/gugu/releases/tag/v3.0.0) · [应用文档](https://github.com/Jensen-Yao/gugu/tree/main/docs/guides)
 
 ## 本地预览
 
-使用任意静态 HTTP 服务提供 `site/` 目录；例如：
+在仓库根目录运行以下命令，然后打开 <http://127.0.0.1:8080/>。
 
 ```sh
-python -m http.server 8080 --directory site
+python -m http.server 8080 --bind 127.0.0.1 --directory site
 ```
 
-## 部署
+## 发布到 GitHub Pages
 
-推送 main 后，GitHub Actions 仅将 `site/` 上传到 GitHub Pages。部署不需要任何手工供应商密钥，使用 GitHub 的短期部署身份。
+`site/` 包含静态页面、桌面截图及本地字体。默认分支的 GitHub Actions 工作流检查发布内容与脚本语法后，将该目录部署到 Pages。旧的 `demo.html` 地址会打开新版研究流程。发布前可在本地运行同样的检查。
 
-提交前运行 `node scripts/check-publication.mjs` 检查 Git 暂存区。
-
-## License
-
-网站源代码采用 [MIT](LICENSE)。Geist 字体遵循 `site/assets/fonts/` 内随附的 SIL Open Font License。
+```sh
+node scripts/check-publication.mjs
+node --check site/app.js
+```
