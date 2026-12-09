@@ -68,7 +68,7 @@ async page => {
   check(await question.locator('p').isVisible(), 'guide expands')
   await question.locator('summary').click()
   check(!await question.locator('p').isVisible(), 'guide collapses')
-  check((await page.locator('#start').innerText()).includes('访问权限') && (await page.locator('#start a').getAttribute('href')).endsWith('/releases/tag/v3.0.2'), 'release route and access requirements')
+  check((await page.locator('#start').innerText()).includes('访问权限') && (await page.locator('#start a').getAttribute('href')).endsWith('/releases/tag/v3.0.3'), 'release route and access requirements')
   const reading = page.locator('details').filter({hasText:'怎样连续复盘一组股票'})
   await reading.locator('summary').click()
   for (const name of ['查看涨幅榜实拍','查看分钟定位实拍']) {
