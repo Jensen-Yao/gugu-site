@@ -16,7 +16,7 @@ GuGu ai 是 Windows 上的本地量化研究工作台。官网用桌面端实拍
 
 ## 安装与文档
 
-官网公开访问。Windows x64 安装包和完整文档存放在应用仓库，需要登录有该项目访问权限的 GitHub 账号。发布页同时提供 SHA-256 校验文件。[3.0.5 发布页](https://github.com/Jensen-Yao/gugu/releases/tag/v3.0.5) · [应用文档](https://github.com/Jensen-Yao/gugu/tree/main/docs/guides)
+官网公开访问。Windows x64 安装包和完整文档存放在应用仓库，需要登录有该项目访问权限的 GitHub 账号。发布页同时提供 SHA-256 校验文件。[3.0.6 发布页](https://github.com/Jensen-Yao/gugu/releases/tag/v3.0.6) · [应用文档](https://github.com/Jensen-Yao/gugu/tree/main/docs/guides)
 
 ## 本地预览
 
