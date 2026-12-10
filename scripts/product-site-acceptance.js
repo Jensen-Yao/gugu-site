@@ -68,7 +68,7 @@ async page => {
   check(await question.locator('p').isVisible(), 'guide expands')
   await question.locator('summary').click()
   check(!await question.locator('p').isVisible(), 'guide collapses')
-  check((await page.locator('#start').innerText()).includes('访问权限') && (await page.locator('#start a').getAttribute('href')).endsWith('/releases/tag/v3.0.11'), 'release route and access requirements')
+  check((await page.locator('#start').innerText()).includes('访问权限') && (await page.locator('#start a').getAttribute('href')).endsWith('/releases/tag/v3.0.12'), 'release route and access requirements')
   const versionInfo = await page.evaluate(async () => (await fetch('./windows-release.json')).json())
   check((await page.locator('#start a').getAttribute('href')).endsWith('/releases/tag/v' + versionInfo.version), 'desktop update channel matches the Windows download')
   const reading = page.locator('details').filter({hasText:'怎样连续复盘一组股票'})
