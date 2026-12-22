@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="GuGu ai 3.0 Windows 量化研究工作台。查看研究对话、四图盯盘、图旁因子研究、鸽子智能体和模拟交易的桌面实拍。">
-  <meta property="og:title" content="GuGu ai 3.0 · 本地 AI 量化研究工作台">
+  <meta name="description" content="GuGu AI 3.1.1 Windows 量化研究工作台。查看研究对话、四图盯盘、图旁因子研究、鸽子智能体和仿真交易的桌面实拍。">
+  <meta property="og:title" content="GuGu AI 3.1.1 · 本地 AI 量化研究工作台">
   <meta property="og:description" content="在同一张研究桌上读行情、写策略、跑回测，保存每次研究的样本和结果。">
   <meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://jensen-yao.github.io/gugu-site/">
@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://jensen-yao.github.io/gugu-site/">
   <link rel="icon" href="assets/logo.png" type="image/png"><link rel="stylesheet" href="style.css">
-  <title>GuGu ai 3.0 · 本地 AI 量化研究工作台</title>
+  <title>GuGu AI 3.1.1 · 本地 AI 量化研究工作台</title>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -36,9 +36,9 @@
   <main id="main">
     <section id="workspace" class="hero"><div class="wrap hero-layout">
       <div class="hero-copy">
-        <p class="edition"><b>GuGu ai <span>3.0.13</span></b><span>Windows 桌面版</span></p>
+        <p class="edition"><b>GuGu AI <span>3.1.1</span></b><span>Windows 桌面版</span></p>
         <h1>本地 AI<br>量化研究工作台</h1>
-        <p class="intro">在一张研究桌上读行情、写策略、跑回测。把图表样本带入对话，也能从研究结论回到当时的数据。</p>
+        <p class="intro">让 AI 读本地研报，写一套策略。用历史行情核对回撤和费用，再把同一版策略放进仿真盘，逐日复盘。</p>
         <div class="actions"><a class="button primary" href="#start"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#download"></use></svg>获取 Windows 版</a><a class="button quiet" href="#workflow">浏览研究流程</a></div>
       </div>
       <figure class="hero-instrument" id="preview-market">
@@ -72,15 +72,16 @@
         <details><summary>沪深 300 换成分股后，回测用哪期名单？</summary><p>进入「策略库 → 历史成分回测」，按交易日查看当时已披露并生效的名单。Windows 3.0 已逐股核对 2019–2025 年的 1,699 个交易日。其中 1,577 天与 BaoStock 一致，117 天供应商仍列上一期，5 天提前列下一期。可展开差异查看涉及的日期和证券。</p><p>成分股组合另做了 8 个交易日的独立核账。2025 年 12 月 10 日至 19 日，组合跨过一次 11 进 11 出的调整。按原始行情和费用复算 255 笔模拟成交，逐日权益均与桌面报告一致。100 万元本金的期末权益为 978,890.41 元，含税前红利 515.60 元。</p></details>
         <details><summary>历史分钟行情覆盖哪些股票和日期？</summary><p>在量化操作台打开「数据质量 → 历史分钟库」，选证券、周期和日期即可看来源与缺口。BaoStock 提供 5／15／30／60 分钟线。公开 1 分钟归档涵盖 2005 年 1 月至 2022 年 12 月间的部分深市股票，个股覆盖依实际记录。也可导入自己的通达信和 CSV 文件。以深中华 A 为例，2019 年 1 月 2 日至 2022 年 12 月 29 日的导入样本有 969 个成交日、232,560 根 1 分钟线。按日汇总后有 17 天的开盘价与独立日线有差异。</p></details>
         <details><summary>如何切换标的、搭建自己的盯盘布局？</summary><p>进入「量化工作台」，按 / 搜索证券或工作台命令。在「面板目录」勾选需要的面板，拖动标题标签调整停靠位置。在「指标与图层」给单个图窗设置指标、周期和布林带标准差口径。</p></details>
-        <details><summary>如何使用自己的 AI 模型？</summary><p>在桌面端「设置」中配置提供方、模型名和凭据，再运行连接测试。GuGu 支持 Agnes 和 DeepSeek 等模型连接。研究记录存放在本机，使用云端模型时，请求会发往所选的模型服务。</p></details>
+        <details><summary>如何使用自己的 AI 模型？</summary><p>打开「设置 → 供应商」，选择 DeepSeek 等提供方，输入 API Key 后获取模型列表，选好模型并测试连接。点「用于研究对话」后保存设置。使用云端模型时，请求会发往所选的模型服务。</p></details>
+        <details><summary>升级后怎样找回旧研究和中断的任务？</summary><p>打开「设置 → 数据 → 从旧库恢复」，选中包含 db.json 的旧文件夹。核对会话和策略数量，选择放置副本的空目录，重启后查看迁移回执。打开「研究任务」可查看检查点、重试方式和待核对的工具回执。</p></details>
         <details><summary>交割单入账前可以检查哪些内容？</summary><p>在「实盘账户 → 券商交割单」选择文件，按合同查看逐笔成交、柜台累计数量及差额。交割单同时有委托时间与成交时间时，逐笔成交采用成交时间。核对无误后再确认写入本机账本。</p></details>
         <details><summary>模拟交易如何核对价格和资金？</summary><p>在「模拟交易」选择不复权线性价格图，右键目标价可填写限价草稿。预约开盘或收盘成交时，预览会列出冻结的现金或份额。成交后可在「仿真盘 → 开平回合」核对税费和盈亏，在「绩效分析 → 收盘日结」复算当日账本。股票账户还可按登记日核对分红送转，在派息日和上市日查看到账。「学堂 → 趣味炒股」另有使用虚拟资金的教学账户。</p></details>
       </div>
     </div></section>
 
     <section class="download-block" id="start" aria-labelledby="start-title"><div class="wrap download-row">
-      <div><p class="version">GuGu ai 3.0.13</p><h2 id="start-title">安装 Windows 桌面版</h2><p>登录有项目访问权限的 GitHub 账号，在 3.0.13 发布页下载 x64 安装包，并对照发布页的 SHA-256 校验文件。</p></div>
-      <a class="button primary" href="https://github.com/Jensen-Yao/gugu/releases/tag/v3.0.13"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#download"></use></svg>前往 3.0.13 发布页</a>
+      <div><p class="version">GuGu AI 3.1.1</p><h2 id="start-title">安装 Windows 桌面版</h2><p>登录有项目访问权限的 GitHub 账号，在发布页下载 Windows x64 安装包和 SHA256SUMS.txt。升级前请退出托盘中的 GuGu AI，安装时选择原目录。</p></div>
+      <a class="button primary" href="https://github.com/Jensen-Yao/gugu/releases/tag/v3.1.1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#download"></use></svg>前往 3.1.1 发布页</a>
     </div></section>
   </main>
   <footer class="wrap"><div class="footer-links"><a class="brand" href="#main" aria-label="GuGu ai 首页"><img src="assets/logo.png" width="25" height="25" alt=""><strong>GuGu <span>ai</span></strong></a><div><a href="https://github.com/Jensen-Yao/gugu">应用仓库（需权限）</a><a href="https://github.com/Jensen-Yao/gugu-site">官网源码</a></div></div><p>页面使用 Windows 客户端实拍，图中数值为展示时的行情或测试样本。历史回测与模拟结果仅供研究与学习。</p></footer>

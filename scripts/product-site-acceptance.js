@@ -16,7 +16,13 @@ async page => {
   await page.goto(base.href)
   await page.evaluate(() => document.fonts.ready)
   check(await page.getByRole('heading', {level:1}).count() === 1, 'single product heading')
-  check((await page.title()).includes('3.0'), '3.0 title')
+  const versionInfo = await page.evaluate(async () => (await fetch('./windows-release.json')).json())
+  const installer = versionInfo.assets?.find(asset => asset.arch === 'x64' && asset.runtime === 'tauri')
+  check(versionInfo.runtime === 'tauri' && installer?.name === `GuGu.AI_${versionInfo.version}_x64-setup.exe` &&
+    installer.size > 0 && /^[a-f0-9]{64}$/.test(installer.sha256), 'Windows x64 package, runtime and checksum')
+  check((await page.title()).includes(versionInfo.version) &&
+    (await page.locator('.edition b span').innerText()) === versionInfo.version &&
+    (await page.locator('#start .version').innerText()).endsWith(versionInfo.version), 'consistent public Windows version')
   await page.locator('.desk-shot img').evaluate(img => img.decode())
   check(await page.locator('.desk-shot img').evaluate(img => img.naturalWidth >= 1440), 'full Windows terminal screenshot')
   const ids = ['strategy', 'factor', 'agent', 'learn']
@@ -68,8 +74,7 @@ async page => {
   check(await question.locator('p').isVisible(), 'guide expands')
   await question.locator('summary').click()
   check(!await question.locator('p').isVisible(), 'guide collapses')
-  check((await page.locator('#start').innerText()).includes('访问权限') && (await page.locator('#start a').getAttribute('href')).endsWith('/releases/tag/v3.0.13'), 'release route and access requirements')
-  const versionInfo = await page.evaluate(async () => (await fetch('./windows-release.json')).json())
+  check((await page.locator('#start').innerText()).includes('访问权限') && (await page.locator('#start a').innerText()).includes(versionInfo.version), 'release route and access requirements')
   check((await page.locator('#start a').getAttribute('href')).endsWith('/releases/tag/v' + versionInfo.version), 'desktop update channel matches the Windows download')
   const reading = page.locator('details').filter({hasText:'怎样连续复盘一组股票'})
   await reading.locator('summary').click()
