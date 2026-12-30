@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="GuGu AI 3.2.2 Windows 量化研究工作台。AI 研究对话直接调用 38 项平台工具，支持三档权限、自动恢复、上下文占用、后台通知和自有服务器远程盯盘。">
-  <meta property="og:title" content="GuGu AI 3.2.2 · 本地 AI 量化研究工作台">
-  <meta property="og:description" content="在同一张研究桌上读行情、写策略、跑回测，保存每次研究的样本和结果。">
+  <meta name="description" content="GuGu AI 3.3.0 Windows 量化研究工作台。用自然语言筛选股票、设价位提醒、比较期货合约，核对回测与仿真结果，还可交给 A2A 办公室复核。">
+  <meta property="og:title" content="GuGu AI 3.3.0 · 本地 AI 量化研究工作台">
+  <meta property="og:description" content="从今天值得关注的股票，到一手期货的保证金，在同一段对话里查依据、设提醒、做回测。">
   <meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://jensen-yao.github.io/gugu-site/">
   <meta property="og:image" content="https://jensen-yao.github.io/gugu-site/assets/social.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://jensen-yao.github.io/gugu-site/">
   <link rel="icon" href="assets/logo.png" type="image/png"><link rel="stylesheet" href="style.css">
-  <title>GuGu AI 3.2.2 · 本地 AI 量化研究工作台</title>
+  <title>GuGu AI 3.3.0 · 本地 AI 量化研究工作台</title>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -36,9 +36,9 @@
   <main id="main">
     <section id="workspace" class="hero"><div class="wrap hero-layout">
       <div class="hero-copy">
-        <p class="edition"><b>GuGu AI <span>3.2.2</span></b><span>Windows 桌面版</span></p>
+        <p class="edition"><b>GuGu AI <span>3.3.0</span></b><span>Windows 桌面版</span></p>
         <h1>本地 AI<br>量化研究工作台</h1>
-        <p class="intro">让 AI 读本地研报，写一套策略。用历史行情核对回撤和费用，再把同一版策略放进仿真盘，逐日复盘。</p>
+        <p class="intro">“今天自选股里哪两只值得关注？”看完筛选依据，接着说“盯住这两个价位”。也可以比较期货合约，试算保证金，验证多空策略。</p>
         <div class="actions"><a class="button primary" href="#start"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#download"></use></svg>获取 Windows 版</a><a class="button quiet" href="#workflow">浏览研究流程</a></div>
       </div>
       <figure class="hero-instrument" id="preview-market">
@@ -53,7 +53,7 @@
       <div class="flow-layout">
         <div class="flow-select" aria-label="研究流程"><a class="flow-option" id="tab-strategy" href="#preview-strategy" data-flow="strategy"><span class="flow-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#chat"></use></svg></span><span><b>研究对话</b><small>用自然语言生成策略，逐步查看工具调用、回测区间和报告。</small></span></a>
         <a class="flow-option" id="tab-factor" href="#preview-factor" data-flow="factor"><span class="flow-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#factor"></use></svg></span><span><b>图旁因子研究</b><small>用当前图窗的标的、周期和复权口径，检验指定因子与股票池。</small></span></a>
-        <a class="flow-option" id="tab-agent" href="#preview-agent" data-flow="agent"><span class="flow-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#office"></use></svg></span><span><b>A2A 办公室</b><small>把研究问题派给鸽子智能体，跟踪每次交接和交付物。</small></span></a>
+        <a class="flow-option" id="tab-agent" href="#preview-agent" data-flow="agent"><span class="flow-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#office"></use></svg></span><span><b>A2A 办公室</b><small>把刚才的回测交给团队复核，继续追问样本、回撤和成本。</small></span></a>
         <a class="flow-option" id="tab-learn" href="#preview-learn" data-flow="learn"><span class="flow-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#practice"></use></svg></span><span><b>学堂 · 趣味炒股</b><small>在教学账户里读盘口、算费用，用模拟资金练习委托。</small></span></a></div>
         <div class="panels"><figure class="panel" id="preview-strategy" aria-labelledby="tab-strategy"><a class="flow-shot zoom" href="assets/research-chat.webp" data-title="沪深 300 ETF 双均线策略" aria-label="查看研究对话原图"><img width="1440" height="900" loading="lazy" src="assets/research-chat.webp" alt="研究对话中一次双均线策略的执行步骤和回测报告"></a><figcaption><div><strong>沪深 300 ETF 双均线策略</strong><p>从对话中的「查看报告」核对净值曲线、回撤和交易记录。</p></div><a class="zoom expand" href="assets/research-chat.webp" data-title="沪深 300 ETF 双均线策略" aria-label="放大研究对话截图"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#expand"></use></svg></a></figcaption></figure>
         <figure class="panel" id="preview-factor" aria-labelledby="tab-factor"><a class="flow-shot zoom" href="assets/factor-study.webp" data-title="分钟回放中的日频因子检验" aria-label="查看图旁因子研究原图"><img width="1440" height="900" loading="lazy" src="assets/factor-study.webp" alt="量化台回放和右侧因子检验面板展示观测范围与结果"></a><figcaption><div><strong>分钟回放中的日频因子检验</strong><p>选择定版股票池、查看实际入样数量，并从结果打开因子报告。</p></div><a class="zoom expand" href="assets/factor-study.webp" data-title="分钟回放中的日频因子检验" aria-label="放大图旁因子研究截图"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#expand"></use></svg></a></figcaption></figure>
@@ -65,7 +65,10 @@
     <section id="questions" class="guide"><div class="wrap guide-layout">
       <div class="guide-heading"><h2>使用指南</h2><p>从第一次打开工作台开始。</p><a href="https://github.com/Jensen-Yao/gugu/tree/main/docs/guides">完整文档（需仓库权限）<span aria-hidden="true"> ↗</span></a></div>
       <div class="guide-list">
-        <details open><summary>打开软件后，从哪里开始？</summary><p>首页会打开一个干净的研究对话。可以先提出“回测沪深 300 ETF 的双均线策略”，核对助手确认的标的、日期与费用，再查看工具回执和回测报告。历史对话保存在本机。</p></details>
+        <details open><summary>今天看哪些股票？什么情况下放弃？</summary><p>在研究对话里问“从我的自选里挑两只，说明突破价和失效价”。先核对计划卡上的筛选范围、数据日期和入选依据。没有符合条件的股票时，工作台会说明原因。输入资金和风险预算，还可试算数量上限。跳空、跌停等情况可能使实际亏损超过预算。</p></details>
+        <details><summary>能只盯这两只，达到价位再提醒吗？</summary><p>从计划卡把价位填入对话，核对股票、方向、价格和检查间隔后发送。多条价格条件可以一起确认，相同条件会复用。每条触发一次后停用，未触发的条件会保留。提醒不会自动下单。</p><p>本机扫描需要保持 GuGu 运行。关机后继续盯盘需先配置自有服务器，在「市场行情 → 监控 → 服务器盯盘」预览并确认同步。修改本机条件后需再次同步，手机是否收到消息还要在接收端核对。</p></details>
+        <details><summary>一手期货要多少保证金？换月时看什么？</summary><p>可以直接问“比较螺纹钢活跃月份的成交量、持仓量和到期日，再算一手的保证金和每跳盈亏”。核对具体交割月份、合约乘数、价格和费率。主连可用于观察走势，实际保证金以期货公司要求为准。</p></details>
+        <details><summary>怎样把一份回测继续做成仿真？</summary><p>打开支持仿真的股票或 ETF 回测报告，沿用标的、参数和成本，核对虚拟本金和期限后启动。回到历史对话可以打开项目账本，检查成交、未成交原因和日结。也可以请 A2A 办公室复核这份报告，再从原对话查看结论。</p></details>
         <details><summary>怎样核对一份回测的样本和收益？</summary><p>在报告里展开「交易日覆盖」，核对行情来源、实际区间、期初本金与期末权益。沪深 300 ETF（SH510300）的 2019–2025 年双均线实验使用 1,699 根东财前复权日线，共 117 笔模拟成交。策略收益为 −19.66%，同期同本金买入持有为 +88.12%。<a class="zoom" href="assets/csi300-etf-report.webp" data-title="沪深 300 ETF · 七年回测原始报告">查看 Windows 报告原图</a></p></details>
         <details><summary>怎样连续复盘一组股票？</summary><p>在行情自选分组或涨跌榜打开一只股票，用上一只和下一只按列表顺序看图。要核对某一根价格柱，在量化操作台打开时间定位，输入日期和时间，再用方向键逐根查看。午休等空档可跳到相邻的实际交易时点。</p><p><a class="zoom" href="assets/market-reading.webp" data-title="涨幅榜连续看图">查看涨幅榜实拍</a> · <a class="zoom" href="assets/minute-locate.webp" data-title="午休时点定位 · 测试样本">查看分钟定位实拍</a></p></details>
         <details><summary>波动加大或账户回撤时，回测怎样限制买入？</summary><p>在单标或股票组合回测中打开仓位政策，设置目标年化波动率，或选择回撤阈值与触发后的持仓上限。控制在新增买入时生效。结果保留当次使用的规则，方便与固定仓位复算比较。</p></details>
@@ -74,14 +77,14 @@
         <details><summary>如何切换标的、搭建自己的盯盘布局？</summary><p>进入「量化工作台」，按 / 搜索证券或工作台命令。在「面板目录」勾选需要的面板，拖动标题标签调整停靠位置。在「指标与图层」给单个图窗设置指标、周期和布林带标准差口径。</p></details>
         <details><summary>如何使用自己的 AI 模型？</summary><p>打开「设置 → 供应商」，选择 DeepSeek 等提供方，输入 API Key 后获取模型列表，选好模型并测试连接。点「用于研究对话」后保存设置。使用云端模型时，请求会发往所选的模型服务。</p></details>
         <details><summary>升级后怎样找回旧研究和中断的任务？</summary><p>打开「设置 → 数据 → 从旧库恢复」，选中包含 db.json 的旧文件夹。核对会话和策略数量，选择放置副本的空目录，重启后查看迁移回执。打开「研究任务」可查看检查点、重试方式和待核对的工具回执。</p></details>
-        <details><summary>交割单入账前可以检查哪些内容？</summary><p>在「实盘账户 → 券商交割单」选择文件，按合同查看逐笔成交、柜台累计数量及差额。交割单同时有委托时间与成交时间时，逐笔成交采用成交时间。核对无误后再确认写入本机账本。</p></details>
+        <details><summary>能核对券商和期货柜台的成交回报吗？</summary><p>在「账户管理 → 券商交割单」核对逐笔成交、累计数量及差额。选择 CTP 档案后，可用脱敏 JSON 预览委托、成交、持仓与资金。CTP 预览只读，不会写入账本、登录柜台或发出委托。真实接入另需适配器、账户授权和连接验证。</p></details>
         <details><summary>模拟交易如何核对价格和资金？</summary><p>在「模拟交易」选择不复权线性价格图，右键目标价可填写限价草稿。预约开盘或收盘成交时，预览会列出冻结的现金或份额。成交后可在「仿真盘 → 开平回合」核对税费和盈亏，在「绩效分析 → 收盘日结」复算当日账本。股票账户还可按登记日核对分红送转，在派息日和上市日查看到账。「学堂 → 趣味炒股」另有使用虚拟资金的教学账户。</p></details>
       </div>
     </div></section>
 
     <section class="download-block" id="start" aria-labelledby="start-title"><div class="wrap download-row">
-      <div><p class="version">GuGu AI 3.2.2</p><h2 id="start-title">安装 Windows 桌面版</h2><p>登录有项目访问权限的 GitHub 账号，在发布页下载 Windows x64 安装包和 SHA256SUMS.txt。升级前请退出托盘中的 GuGu AI，安装时选择原目录。</p></div>
-      <a class="button primary" href="https://github.com/Jensen-Yao/gugu/releases/tag/v3.2.2"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#download"></use></svg>前往 3.2.2 发布页</a>
+      <div><p class="version">GuGu AI 3.3.0</p><h2 id="start-title">安装 Windows 桌面版</h2><p>登录有项目访问权限的 GitHub 账号，在发布页下载 Windows x64 安装包和 SHA256SUMS.txt。升级前请退出托盘中的 GuGu AI 并备份资料，安装时选择原目录。</p></div>
+      <a class="button primary" href="https://github.com/Jensen-Yao/gugu/releases/tag/v3.3.0"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#download"></use></svg>前往 3.3.0 发布页</a>
     </div></section>
   </main>
   <footer class="wrap"><div class="footer-links"><a class="brand" href="#main" aria-label="GuGu ai 首页"><img src="assets/logo.png" width="25" height="25" alt=""><strong>GuGu <span>ai</span></strong></a><div><a href="https://github.com/Jensen-Yao/gugu">应用仓库（需权限）</a><a href="https://github.com/Jensen-Yao/gugu-site">官网源码</a></div></div><p>页面使用 Windows 客户端实拍，图中数值为展示时的行情或测试样本。历史回测与模拟结果仅供研究与学习。</p></footer>
