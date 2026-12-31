@@ -1,13 +1,13 @@
 {
-  "version": "3.3.0",
+  "version": "3.3.2",
   "runtime": "tauri",
   "assets": [
     {
-      "name": "GuGu.AI_3.3.0_x64-setup.exe",
+      "name": "GuGu.AI_3.3.2_x64-setup.exe",
       "runtime": "tauri",
       "arch": "x64",
-      "size": 45097339,
-      "sha256": "b473b4cc1441880fb603b27cab7f8c5bce11388fe6cea321858069aa2042f0ad"
+      "size": 45113499,
+      "sha256": "5a5dbf0db61d41ed69d762aeba19f71618f2f22f9d8982b6c65ab0fd85a501bb"
     }
   ]
 }
