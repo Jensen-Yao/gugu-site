@@ -140,7 +140,7 @@ footer p{margin:14px 0 0}
 @media(max-width:620px){
   .wrap{width:calc(100% - 32px)}
   .nav-row{padding-block:11px 7px;min-height:auto;flex-wrap:wrap;gap:7px}
-  .nav-row nav{order:3;width:100%;gap:24px}
+  .nav-row nav{order:3;width:100%;gap:8px 16px;flex-wrap:wrap}
   .nav-row nav a{padding-block:5px;font-size:13px}
   .nav-end{gap:8px}
   .theme-picker{gap:1px}.theme-picker select{font-size:12px;width:6em}

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="GuGu AI 量化公开赛：真实国内期货与 A 股行情驱动的期货仿真大赛（策略托管与委托报单双模式）与因子挖掘大赛（0811 口径样本外锁仓评分，默认隐藏公式、自选开源）。">
+  <meta property="og:title" content="GuGu 量化公开赛 · 期货仿真与因子挖掘排行榜">
+  <meta property="og:description" content="基于真实收盘与结算行情自动清算，支持策略托管、时间戳委托报单、样本外防作弊锁定与默认私有公式保护。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="arena.css">
+  <title>GuGu 量化公开赛 · 期货仿真与因子挖掘排行榜</title>
+  <script src="arena.js" defer></script>
+</head>
+<body>
+  <!-- Lucide static v1.96.0 (ISC) symbols sourced from local uiycs material library -->
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  </defs></svg>
+
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="top arena-top">
+    <div class="wrap nav-row">
+      <a class="brand" href="../index.html" aria-label="返回 GuGu ai 官网首页">
+        <img src="../assets/logo.png" width="32" height="32" alt="">
+        <strong>GuGu <span>ai</span></strong>
+      </a>
+      <nav aria-label="公开赛导航">
+        <a href="../index.html">官网首页</a>
+        <a href="#panel-futures" data-nav-track="futures" class="nav-track-link active">期货仿真大赛</a>
+        <a href="#panel-factor" data-nav-track="factor" class="nav-track-link">因子挖掘大赛</a>
+        <a href="#arena-rules">赛制与防作弊</a>
+      </nav>
+      <div class="nav-end">
+        <label class="theme-picker" title="设置网页外观">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-theme"></use></svg>
+          <select aria-label="网页外观">
+            <option value="auto">系统外观</option>
+            <option value="light">浅色</option>
+            <option value="dark">深色</option>
+          </select>
+        </label>
+        <button id="open-participate-btn" class="header-download arena-cta-btn" type="button">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-send"></use></svg>
+          <span>我要参赛</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 紧凑首屏头带 + 4 列一体化细线 KPI 条（参考 Nuxt Dashboard / Coinbase Explore 高信息密度结构） -->
+    <section class="arena-masthead">
+      <div class="wrap">
+        <div class="masthead-row">
+          <div class="masthead-copy">
+            <div class="season-bar">
+              <span class="live-dot" aria-hidden="true"></span>
+              <strong id="season-title">2027 第一赛季 · GuGu 量化公开赛</strong>
+              <span class="sep" aria-hidden="true">·</span>
+              <span id="market-source-badge">真实公开收盘与结算行情驱动</span>
+            </div>
+            <h1>期货仿真与因子挖掘公开榜</h1>
+            <p class="masthead-sub">
+              不自造假盘，所有成交盯市与多头调仓均以国内真实行情按日结算；公式与策略源码默认私有保护，按 SHA&#8209;256 指纹与样本外锁定时间公开核验。
+            </p>
+          </div>
+
+          <div class="track-switcher" role="tablist" aria-label="切换竞赛赛道">
+            <button id="tab-futures" class="track-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-futures" data-track="futures">
+              <span class="track-tab-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-trophy"></use></svg></span>
+              <span class="track-tab-text">
+                <strong>期货仿真大赛</strong>
+                <small>托管 + 报单 · 五维百制</small>
+              </span>
+              <span class="track-count mono" id="count-futures">--</span>
+            </button>
+            <button id="tab-factor" class="track-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-factor" data-track="factor">
+              <span class="track-tab-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flask"></use></svg></span>
+              <span class="track-tab-text">
+                <strong>因子挖掘大赛</strong>
+                <small>0811 样本外 · 月度 4 万分</small>
+              </span>
+              <span class="track-count mono" id="count-factor">--</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="kpi-ribbon" aria-label="赛季清算摘要">
+          <div class="kpi-cell">
+            <span class="kpi-label">结算基准交易日</span>
+            <div class="kpi-main">
+              <strong class="mono" id="kpi-trade-date">--</strong>
+              <span class="kpi-chip neutral" id="kpi-status-chip">已日结</span>
+            </div>
+            <span class="kpi-foot" id="kpi-updated-at">正在加载最新清算快照…</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">期货仿真领跑</span>
+            <div class="kpi-main">
+              <strong class="mono" id="kpi-futures-top">--</strong>
+              <span class="kpi-chip up mono" id="kpi-futures-delta">--</span>
+            </div>
+            <span class="kpi-foot" id="kpi-futures-sub">策略托管与委托报单同榜核算</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">因子挖掘领跑</span>
+            <div class="kpi-main">
+              <strong class="mono" id="kpi-factor-top">--</strong>
+              <span class="kpi-chip accent mono" id="kpi-factor-oos">--</span>
+            </div>
+            <span class="kpi-foot" id="kpi-factor-sub">A 历史 20% + B 样本外 35% + C 实战 45%</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">防作弊与隐私机制</span>
+            <div class="kpi-main">
+              <strong><svg class="icon kpi-shield-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-shield"></use></svg>SHA-256 锁定</strong>
+            </div>
+            <span class="kpi-foot">默认隐藏公式与源码 · 改动即重置样本外</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="arena-error-banner" class="wrap arena-banner" hidden role="alert"></div>
+
+    <!-- 期货仿真大赛赛道 -->
+    <section id="panel-futures" class="wrap arena-stage" role="tabpanel" aria-labelledby="tab-futures">
+      <!-- 交互式净值走势图（参考 TradingView 右轴高亮 + 时间窗切换 + 悬浮十字线实时读数） -->
+      <section class="surface-card chart-card" aria-label="期货参赛账户净值对比曲线">
+        <div class="chart-top">
+          <div class="chart-title-block">
+            <div class="chart-heading-row">
+              <h2>参赛账户净值走势对比</h2>
+              <div class="range-tabs" role="group" aria-label="期货曲线时间窗口">
+                <button class="range-btn" type="button" data-fut-range="22">近 1 月</button>
+                <button class="range-btn" type="button" data-fut-range="66">近 3 月</button>
+                <button class="range-btn active" type="button" data-fut-range="0">全赛季</button>
+              </div>
+            </div>
+            <div class="chart-legend" id="fut-chart-legend"></div>
+          </div>
+          <div class="chart-readout" id="fut-chart-readout" aria-live="polite">
+            <span class="readout-hint">移动鼠标到曲线上查看任意交易日净值明细</span>
+          </div>
+        </div>
+        <div class="chart-canvas" id="fut-chart-wrap"></div>
+      </section>
+
+      <!-- 排行榜筛选工具栏（搜索 + 模式筛选 + 结算/盘中口径切换） -->
+      <div class="table-toolbar">
+        <div class="toolbar-left">
+          <div class="filter-group" role="group" aria-label="按期货参赛模式筛选">
+            <button class="pill active" type="button" data-fut-mode="all">全部模式</button>
+            <button class="pill" type="button" data-fut-mode="hosted_strategy">策略托管</button>
+            <button class="pill" type="button" data-fut-mode="manual_orders">委托报单</button>
+          </div>
+          <label class="search-box">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"></use></svg>
+            <input id="fut-search" type="search" placeholder="搜索账户代号、作者或指纹…" aria-label="搜索期货参赛账户">
+          </label>
+        </div>
+        <div class="toolbar-right">
+          <div class="segmented" role="group" aria-label="榜单核算口径">
+            <button class="seg-btn active" type="button" data-fut-board="settled">收盘正式榜</button>
+            <button class="seg-btn" type="button" data-fut-board="live">盘中估算榜</button>
+          </div>
+          <label class="sort-control">
+            <span>排序</span>
+            <select id="fut-sort" aria-label="期货榜单排序">
+              <option value="score">五维综合分</option>
+              <option value="return">累计收益率</option>
+              <option value="drawdown">最大回撤（低优先）</option>
+              <option value="sharpe">夏普比率</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <section class="surface-card table-card" aria-label="期货仿真大赛排行榜">
+        <div class="table-subbar">
+          <span id="futures-board-note">收盘正式结算榜（settled）：每日 15:30 按真实国内期货主力合约结算价逐日盯市，含保证金、手续费与移仓校验。</span>
+          <span class="mono result-count" id="fut-result-count">--</span>
+        </div>
+        <div class="table-scroll">
+          <table class="arena-table">
+            <thead>
+              <tr>
+                <th class="col-check">对比</th>
+                <th class="col-rank">名次</th>
+                <th>选手与账户代号</th>
+                <th>参赛模式</th>
+                <th class="col-spark">近期走势</th>
+                <th class="num"><button class="th-sort" type="button" data-fut-sort-col="return">累计收益<svg class="icon" viewBox="0 0 24 24"><use href="#i-sort"></use></svg></button></th>
+                <th class="num" id="fut-nav-col-head">结算净值</th>
+                <th class="num"><button class="th-sort" type="button" data-fut-sort-col="drawdown">最大回撤<svg class="icon" viewBox="0 0 24 24"><use href="#i-sort"></use></svg></button></th>
+                <th class="num"><button class="th-sort" type="button" data-fut-sort-col="sharpe">夏普 / 盈亏比<svg class="icon" viewBox="0 0 24 24"><use href="#i-sort"></use></svg></button></th>
+                <th class="num"><button class="th-sort active" type="button" data-fut-sort-col="score">五维综合分<svg class="icon" viewBox="0 0 24 24"><use href="#i-sort"></use></svg></button></th>
+                <th class="col-act">账本</th>
+              </tr>
+            </thead>
+            <tbody id="fut-table-body">
+              <tr><td colspan="11" class="empty-cell">正在加载期货仿真大赛清算数据…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- 移动端结构化卡片列表（<= 760px 自动切换，避免横向滚动） -->
+        <div class="mobile-card-list" id="fut-mobile-list" aria-label="期货仿真榜单移动端列表"></div>
+      </section>
+    </section>
+
+    <!-- 因子挖掘大赛赛道 -->
+    <section id="panel-factor" class="wrap arena-stage" role="tabpanel" aria-labelledby="tab-factor" hidden>
+      <section class="surface-card chart-card" aria-label="因子池扣费多头净值对比曲线">
+        <div class="chart-top">
+          <div class="chart-title-block">
+            <div class="chart-heading-row">
+              <h2>Top 10% 多头扣费净值 vs 股票池基准</h2>
+              <div class="range-tabs" role="group" aria-label="因子曲线时间窗口">
+                <button class="range-btn" type="button" data-fac-range="22">近 1 月</button>
+                <button class="range-btn" type="button" data-fac-range="66">近 3 月</button>
+                <button class="range-btn active" type="button" data-fac-range="0">全赛季</button>
+              </div>
+            </div>
+            <div class="chart-legend" id="fac-chart-legend"></div>
+          </div>
+          <div class="chart-readout" id="fac-chart-readout" aria-live="polite">
+            <span class="readout-hint">移动鼠标到曲线上查看任意交易日净值与等权基准对比</span>
+          </div>
+        </div>
+        <div class="chart-canvas" id="fac-chart-wrap"></div>
+      </section>
+
+      <div class="table-toolbar">
+        <div class="toolbar-left">
+          <div class="filter-group" role="group" aria-label="按公式隐私状态筛选">
+            <button class="pill active" type="button" data-fac-privacy="all">全部因子池</button>
+            <button class="pill" type="button" data-fac-privacy="open">开源可复现</button>
+            <button class="pill" type="button" data-fac-privacy="private">公式私有保护</button>
+          </div>
+          <label class="search-box">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"></use></svg>
+            <input id="fac-search" type="search" placeholder="搜索因子池代号、作者或指纹…" aria-label="搜索参赛因子池">
+          </label>
+        </div>
+        <div class="toolbar-right">
+          <label class="sort-control">
+            <span>排序</span>
+            <select id="fac-sort" aria-label="因子榜单排序">
+              <option value="points">月度总积分</option>
+              <option value="nb">B 样本外分（35%）</option>
+              <option value="nc">C 扣费多头分（45%）</option>
+              <option value="na">A 历史分（20%）</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <section class="surface-card table-card" aria-label="因子挖掘大赛排行榜">
+        <div class="table-subbar">
+          <span id="factor-board-note">0811 评分口径：1%–99% 去极值 + Z-score 等权合成；Top 10% 多头扣单边 0.3% 成本；满分 40,000 分（不足 5 因子按比例折算）。</span>
+          <span class="mono result-count" id="fac-result-count">--</span>
+        </div>
+        <div class="table-scroll">
+          <table class="arena-table">
+            <thead>
+              <tr>
+                <th class="col-check">对比</th>
+                <th class="col-rank">名次</th>
+                <th>因子池代号与作者</th>
+                <th>隐私 / 池规格</th>
+                <th class="col-spark">扣费走势</th>
+                <th class="num"><button class="th-sort" type="button" data-fac-sort-col="na">A 历史 (20%)<svg class="icon" viewBox="0 0 24 24"><use href="#i-sort"></use></svg></button></th>
+                <th class="num"><button class="th-sort" type="button" data-fac-sort-col="nb">B 样本外 (35%)<svg class="icon" viewBox="0 0 24 24"><use href="#i-sort"></use></svg></button></th>
+                <th class="num"><button class="th-sort" type="button" data-fac-sort-col="nc">C 实战 (45%)<svg class="icon" viewBox="0 0 24 24"><use href="#i-sort"></use></svg></button></th>
+                <th class="num">样本外追踪</th>
+                <th class="num"><button class="th-sort active" type="button" data-fac-sort-col="points">月度总积分<svg class="icon" viewBox="0 0 24 24"><use href="#i-sort"></use></svg></button></th>
+                <th class="col-act">核验</th>
+              </tr>
+            </thead>
+            <tbody id="fac-table-body">
+              <tr><td colspan="11" class="empty-cell">正在加载因子挖掘大赛清算数据…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mobile-card-list" id="fac-mobile-list" aria-label="因子挖掘榜单移动端列表"></div>
+      </section>
+    </section>
+
+    <!-- 规则与防作弊架构说明 -->
+    <section id="arena-rules" class="arena-rules-band">
+      <div class="wrap guide-layout">
+        <div class="guide-heading">
+          <h2>赛制与防作弊机制</h2>
+          <p>公开透明的规则与隔离的隐私边界，确保任何人都能复核成绩，但核心公式与源码默认不泄露。</p>
+          <button id="rules-participate-btn" class="button primary" type="button">查看参赛指引</button>
+        </div>
+        <div class="guide-list">
+          <details open>
+            <summary>期货仿真大赛：为什么不是“自造假盘”，双模式如何同榜结算？</summary>
+            <p>所有参赛账户统一接入真实国内期货主力及具体交割月合约行情（覆盖 SHFE / DCE / CZCE / CFFEX / INE / GFEX 主流合约乘数与多空保证金率），不构造人工假撮合盘。选手既可托管 GuGu QuickJS <code>onBars(ctx)</code> 策略代码由每日收盘后沙箱自动调仓，也可由本人或 AI Agent 提交带 UTC 时间戳的 <code>open_long / close_long / open_short / close_short / rollover</code> 指令按真实开收盘及高低价撮合（IOC 市价 / GFD 当日有效限价），杜绝未来函数。</p>
+          </details>
+          <details>
+            <summary>因子挖掘大赛：A / B / C 三维评分与月度 40,000 积分怎么算？</summary>
+            <p>参考业内公开的 0811 规则，每个参赛因子池最多包含 5 个因子公式，先做 1%–99% 截面 Winsorize 去极值再 Z-score 标准化并等权合成，严格剔除停牌与一字涨跌停不可交易标的。最终月度积分 = <code>40,000 × (0.20 × N_A + 0.35 × N_B + 0.45 × N_C) × min(因子数/5, 1)</code>：A 衡量入池前历史表现（未满 120 样本外交易日时封顶 0.70），B 严格只算提交时间戳之后的真实样本外 RankIC / ICIR / 胜率，C 评估 Top 10% 多头扣除单边 0.3% 成本后的超额年化、夏普与最大回撤控制。</p>
+          </details>
+          <details>
+            <summary>公式默认隐藏后，外部如何确认我没有偷偷改公式刷榜？</summary>
+            <p>未公开的因子公式与策略源码仅保存在私有主仓库清算注册表中，公开部署到 <code>github.io</code> 的 <code>leaderboard.json</code> 在发布前经过强制脱敏，仅公开代号、SHA-256 公式指纹前 12 位、样本外锁定日期、净值曲线与逐期 RankIC。一旦选手修改任何因子公式、方向或调仓周期，指纹立即变化，清算引擎自动将历史样本外清零并从新提交日起重新累计；仅修改代号或改为开源则保留样本外记录。</p>
+          </details>
+          <details>
+            <summary>如何在 GuGu 桌面端先试算成绩，再一键提交参赛？</summary>
+            <p>在 GuGu AI 桌面客户端的「因子研究报告」、「期货组合策略」或「仿真盘」顶部点击「量化公开赛」，可直接用同一套官方清算规则在本地试算 A/B/C 得分或期货五维综合分，并在本机沙箱榜即时对比排名。确认无误后选择“隐藏公式”或“开源分享”，一键导出标准参赛 JSON 并跳转 GitHub Issue 表单提交，合入后由每日收盘工作流自动清算上榜。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-links">
+      <a class="brand" href="../index.html" aria-label="GuGu ai 首页">
+        <img src="../assets/logo.png" width="25" height="25" alt="">
+        <strong>GuGu <span>ai</span></strong>
+      </a>
+      <div>
+        <a href="../index.html">返回产品官网</a>
+        <a href="data/leaderboard.json" target="_blank" rel="noopener">原始公开榜 JSON</a>
+        <a href="https://github.com/Jensen-Yao/gugu-site">公开站点仓库</a>
+      </div>
+    </div>
+    <p>本公开赛榜单基于公开市场历史及收盘行情自动清算，仅用于量化研究与策略纪律交流，不构成任何投资建议或实盘交易承诺。</p>
+  </footer>
+
+  <!-- 选手审计详情抽屉 -->
+  <dialog id="detail-drawer" class="arena-drawer" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-kicker" id="drawer-kicker">审计详情</div>
+        <h2 id="drawer-title">--</h2>
+        <p class="drawer-sub" id="drawer-sub">--</p>
+      </div>
+      <button id="drawer-close" class="icon-close-btn" type="button" aria-label="关闭详情抽屉">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </dialog>
+
+  <!-- 我要参赛指引弹窗 -->
+  <dialog id="participate-dialog" class="arena-modal" aria-labelledby="participate-title">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-kicker">GuGu 量化公开赛</div>
+        <h2 id="participate-title">两种方式报名参赛或提交委托</h2>
+      </div>
+      <button id="participate-close" class="icon-close-btn" type="button" aria-label="关闭参赛指引">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="participate-steps">
+        <article class="step-box">
+          <span class="step-num">方式一 · 推荐</span>
+          <h3>在 GuGu 桌面端一键试算并打包参赛</h3>
+          <p>在桌面客户端「因子研究」、「期货组合」或「仿真盘」中点击 <strong>量化公开赛</strong>，可先用官方 0811 / 期货五维规则在本机沙箱试算分数与模拟名次，勾选「隐藏公式（仅公开代号与成绩）」或「开源分享」，一键生成标准参赛包。</p>
+          <a class="button primary" href="../index.html#start">获取 GuGu 桌面版</a>
+        </article>
+        <article class="step-box">
+          <span class="step-num">方式二 · GitHub 提交</span>
+          <h3>通过 GitHub Issue 模板登记参赛或发委托单</h3>
+          <p>支持直接通过结构化 Issue 表单登记因子池（最多 5 条 GuGu 公式）、提交期货 QuickJS 托管策略，或发送带 UTC 时间戳的期货手动委托指令（开多/平多/开空/平空/移仓）。</p>
+          <a class="button quiet" href="https://github.com/Jensen-Yao/gugu/issues/new?template=arena-submission.yml" target="_blank" rel="noopener">前往 GitHub 参赛表单<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ext"></use></svg></a>
+        </article>
+      </div>
+
+      <div class="snippet-block">
+        <div class="snippet-head">
+          <strong>标准参赛 JSON 示例（因子池 · 默认隐藏公式）</strong>
+          <button id="copy-sample-json" class="copy-btn" type="button">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"></use></svg>
+            <span>复制模板</span>
+          </button>
+        </div>
+        <pre><code id="sample-json-code">{
+  "track": "factor",
+  "author": "你的昵称或团队",
+  "codeName": "MyAlpha-01 · 趋势低波五因子池",
+  "discloseFormula": false,
+  "rebalanceCycle": 5,
+  "factors": [
+    { "name": "20日均线乖离反转", "direction": -1, "formula": "(close - sma(close, 20)) / sma(close, 20)" },
+    { "name": "20日波动率约束", "direction": -1, "formula": "std(returns(close), 20)" }
+  ]
+}</code></pre>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="arena-toast" class="arena-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
